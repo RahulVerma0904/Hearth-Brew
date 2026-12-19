@@ -53,7 +53,7 @@ export default function HearthAndBrewHomePage() {
           </div>
 
           <nav className="hidden items-center gap-6 text-sm text-zinc-400 md:flex">
-            <a href="#signatures" className="transition hover:text-white">Signatures</a>
+            <a href="#menu" className="transition hover:text-white">Menu</a>
             <a href="#experience" className="transition hover:text-white">How It Works</a>
             <a href="#visit" className="transition hover:text-white">Visit Us</a>
           </nav>
@@ -81,7 +81,7 @@ export default function HearthAndBrewHomePage() {
         <section className="text-center space-y-6 mb-14">
           <div className="inline-flex items-center gap-2 rounded-full border border-[#FF5A2B]/30 bg-[#FF5A2B]/10 px-3.5 py-1 text-xs font-medium text-[#FF8A65]">
             <Flame className="h-3.5 w-3.5 text-[#FF5A2B]" />
-            <span>Artisan Wood-Fired Kitchen &amp; Specialty Coffee</span>
+            <span>Fiery &amp; Specialty Coffee</span>
           </div>
 
           <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl leading-[1.08]">
@@ -139,12 +139,12 @@ export default function HearthAndBrewHomePage() {
           <HearthLandingPreviews />
         </section>
 
-        {/* Signature Dishes */}
-        <section id="signatures" className="mb-20">
+        {/* Menu Section */}
+        <section id="menu" className="mb-20">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
               <p className="font-mono-label text-[11px] text-[#FF5A2B]">FROM OUR HEARTH</p>
-              <h2 className="mt-1 text-2xl font-bold sm:text-3xl">House Signatures</h2>
+              <h2 className="mt-1 text-2xl font-bold sm:text-3xl">Menu</h2>
             </div>
             <Link
               href="/t/T1"

@@ -3,7 +3,7 @@ import { Providers } from '@/components/providers';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Hearth & Brew — Artisan Wood-Fired Kitchen & Specialty Coffee',
+  title: 'Hearth & Brew — Fiery & Specialty Coffee',
   description:
     'Order directly from your table, track live kitchen prep, call a waiter, and pay seamlessly at Hearth & Brew.',
   manifest: '/manifest.webmanifest',

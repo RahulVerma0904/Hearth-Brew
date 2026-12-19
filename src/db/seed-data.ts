@@ -56,7 +56,7 @@ export function createInitialSeedData(): SandboxDatabase {
       id: hearthId,
       slug: DEFAULT_RESTAURANT_SLUG,
       name: 'Hearth & Brew',
-      tagline: 'Artisan Wood-Fired Kitchen & Specialty Coffee',
+      tagline: 'Fiery & Specialty Coffee',
       logo_url: '',
       accent_color: '#FF5A2B',
       currency: 'INR',
