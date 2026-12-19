@@ -23,7 +23,7 @@ test.describe('Hearth & Brew Restaurant Dine-In Acceptance Journeys', () => {
 
     // Guest opens Hearth & Brew homepage (/) and clicks Scan & Order -> /t/T5
     await guestPage.goto('/');
-    await expect(guestPage.getByText('Wood-fired craft.').first()).toBeVisible();
+    await expect(guestPage.getByText("Your waiters can't be everywhere.").first()).toBeVisible();
     await guestPage.getByRole('link', { name: /Scan & Order/i }).click();
     await expect(guestPage).toHaveURL(/\/t\/T5/);
     await expect(guestPage.getByText('Hearth & Brew').first()).toBeVisible();

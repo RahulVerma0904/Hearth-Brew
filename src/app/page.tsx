@@ -85,8 +85,8 @@ export default function HearthAndBrewHomePage() {
           </div>
 
           <h1 className="mx-auto max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl leading-[1.08]">
-            Wood-fired craft.{' '}
-            <span className="text-[#FF5A2B]">Effortless table ordering.</span>
+            Your waiters can&apos;t be everywhere.{' '}
+            <span className="text-[#FF5A2B]">Your software can.</span>
           </h1>
 
           <p className="mx-auto max-w-2xl text-base text-zinc-400 sm:text-lg">
