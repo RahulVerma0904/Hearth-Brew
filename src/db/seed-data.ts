@@ -69,8 +69,8 @@ export function createInitialSeedData(): SandboxDatabase {
   const settings: RestaurantSettings[] = [
     {
       restaurant_id: hearthId,
-      address: '42 Indiranagar 100ft Road, Bengaluru 560038',
-      gst_number: '29AAACH1234F1Z5',
+      address: 'Civil Lines, Gorakhpur, Uttar Pradesh 273001',
+      gst_number: '09AAACH1234F1Z5',
       tax_rate_pct: 5,
       service_charge_pct: 5,
       wifi_ssid: 'HearthAndBrew_5G',

@@ -47,7 +47,7 @@ export default function HearthAndBrewHomePage() {
             <div>
               <span className="text-base font-bold tracking-tight">Hearth &amp; Brew</span>
               <span className="ml-2 hidden rounded-full border border-white/10 bg-white/5 px-2 py-0.5 font-mono-label text-[10px] text-zinc-400 sm:inline-block">
-                Indiranagar · Bengaluru
+                Gorakhpur · Uttar Pradesh
               </span>
             </div>
           </div>
@@ -206,8 +206,8 @@ export default function HearthAndBrewHomePage() {
             <MapPin className="h-5 w-5 shrink-0 text-[#FF5A2B] mt-0.5" />
             <div>
               <p className="font-mono-label text-[10px] text-zinc-400">LOCATION</p>
-              <p className="mt-1 text-sm font-semibold text-white">42 Indiranagar 100ft Road</p>
-              <p className="text-xs text-zinc-400">Bengaluru 560038 · Open 8:00 AM – 11:00 PM</p>
+              <p className="mt-1 text-sm font-semibold text-white">Civil Lines, Gorakhpur</p>
+              <p className="text-xs text-zinc-400">Uttar Pradesh 273001 · Open 8:00 AM – 11:00 PM</p>
             </div>
           </div>
 

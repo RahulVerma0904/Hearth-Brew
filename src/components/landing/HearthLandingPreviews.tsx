@@ -191,7 +191,7 @@ export function HearthLandingPreviews() {
           <span className="flex items-center gap-1.5">
             <Sparkles className="w-3.5 h-3.5 text-[#FF5A2B]" /> Instant QR ordering, KDS routing &amp; UPI checkout
           </span>
-          <span className="font-mono-label text-[10px] text-zinc-500">42 Indiranagar · Bengaluru</span>
+          <span className="font-mono-label text-[10px] text-zinc-500">Gorakhpur · Uttar Pradesh</span>
         </div>
       </motion.div>
     </div>

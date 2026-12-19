@@ -66,7 +66,7 @@ export function DirectMenuHome({
       <footer className="max-w-2xl mx-auto px-4 pb-24 pt-4 text-center text-xs text-[#6B6560] space-y-2">
         <div className="flex items-center justify-center gap-1.5">
           <MapPin className="w-3.5 h-3.5 text-[#FF5A2B]" />
-          <span>Hearth &amp; Brew · 42 Indiranagar 100ft Rd, Bengaluru · Open 8 AM – 11 PM</span>
+          <span>Hearth &amp; Brew · Civil Lines, Gorakhpur, UP · Open 8 AM – 11 PM</span>
         </div>
         <div className="flex items-center justify-center gap-4 text-[11px]">
           <Link href="/staff/login" className="hover:text-[#181615] underline underline-offset-2">
