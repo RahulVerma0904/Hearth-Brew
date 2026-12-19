@@ -21,6 +21,7 @@ export function StaffSettingsTab({ data, onRefresh, onToast }: StaffSettingsTabP
   const [staffRole, setStaffRole] = useState<StaffRole>('waiter');
   const [staffPin, setStaffPin] = useState('5555');
   const [addingStaff, setAddingStaff] = useState(false);
+  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [revealPins, setRevealPins] = useState(false);
 
   // Settings form
@@ -77,6 +78,29 @@ export function StaffSettingsTab({ data, onRefresh, onToast }: StaffSettingsTabP
       onToast('Failed to add staff member');
     } finally {
       setAddingStaff(false);
+    }
+  };
+
+  const handleToggleAccess = async (staffId: string, nextActive: boolean) => {
+    setTogglingId(staffId);
+    try {
+      const res = await fetch('/api/admin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          action: 'toggle_staff_access',
+          restaurantSlug: restaurant.slug,
+          staffId,
+          is_active: nextActive,
+        }),
+      });
+      if (!res.ok) throw new Error('Failed');
+      await onRefresh();
+      onToast(nextActive ? 'Worker access allowed' : 'Worker access revoked');
+    } catch {
+      onToast('Could not update worker access');
+    } finally {
+      setTogglingId(null);
     }
   };
 
@@ -241,13 +265,29 @@ export function StaffSettingsTab({ data, onRefresh, onToast }: StaffSettingsTabP
                 </div>
                 <p className="mt-0.5 text-xs text-zinc-500">{m.email}</p>
               </div>
-              <div className="text-right">
-                <span className="font-mono text-xs text-zinc-300">
-                  PIN: {revealPins ? m.pin : '••••'}
-                </span>
-                <p className="text-[10px] text-emerald-400">
-                  {m.is_active ? 'Active' : 'Disabled'}
-                </p>
+              <div className="flex items-center gap-3">
+                <div className="text-right">
+                  <span className="font-mono text-xs text-zinc-300">
+                    PIN: {revealPins ? m.pin : '••••'}
+                  </span>
+                  <p className={`text-[10px] ${m.is_active ? 'text-emerald-400' : 'text-red-400'}`}>
+                    {m.is_active ? 'Allowed' : 'Revoked'}
+                  </p>
+                </div>
+                {m.role !== 'owner' && (
+                  <button
+                    type="button"
+                    disabled={togglingId === m.id}
+                    onClick={() => handleToggleAccess(m.id, !m.is_active)}
+                    className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                      m.is_active
+                        ? 'border-red-500/30 bg-red-500/10 text-red-300 hover:bg-red-500/20'
+                        : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                    }`}
+                  >
+                    {m.is_active ? 'Revoke' : 'Allow'}
+                  </button>
+                )}
               </div>
             </div>
           ))}

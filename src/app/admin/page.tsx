@@ -38,6 +38,38 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
 
 export default function AdminDashboardPage() {
   const [slug, setSlug] = useState('hearth-and-brew');
+  const [ownerUnlocked, setOwnerUnlocked] = useState(false);
+  const [ownerPin, setOwnerPin] = useState('');
+  const [ownerPinError, setOwnerPinError] = useState<string | null>(null);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem('staff_session');
+      if (raw) {
+        const parsed = JSON.parse(raw) as { role?: string };
+        if (parsed.role === 'owner') setOwnerUnlocked(true);
+      }
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  const handleOwnerUnlock = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setOwnerPinError(null);
+    const res = await fetch('/api/staff/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ restaurantSlug: slug, pin: ownerPin }),
+    });
+    const json = await res.json();
+    if (!res.ok || json.staff?.role !== 'owner') {
+      setOwnerPinError('Owner PIN required (e.g. 1111)');
+      return;
+    }
+    localStorage.setItem('staff_session', JSON.stringify({ ...json.staff, restaurantSlug: slug }));
+    setOwnerUnlocked(true);
+  };
   const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
   const [data, setData] = useState<AdminDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -78,6 +110,46 @@ export default function AdminDashboardPage() {
   const { connected } = useRestaurantRealtime(slug, () => {
     fetchDashboard(slug);
   });
+
+  if (!ownerUnlocked) {
+    return (
+      <div className="dark-radial-glow min-h-screen bg-[#0B0B0C] text-white flex items-center justify-center p-4">
+        <form
+          onSubmit={handleOwnerUnlock}
+          className="w-full max-w-sm rounded-2xl border border-white/10 bg-[#131316] p-6 space-y-4 shadow-2xl"
+        >
+          <div>
+            <p className="font-mono-label text-[10px] text-[#FF5A2B]">HEARTH &amp; BREW</p>
+            <h1 className="mt-1 text-xl font-bold">Owner Console Access</h1>
+            <p className="mt-1 text-xs text-zinc-400">
+              Enter your 4-digit Owner PIN to manage menu, QR codes, and worker access.
+            </p>
+          </div>
+          <input
+            type="password"
+            inputMode="numeric"
+            maxLength={4}
+            value={ownerPin}
+            onChange={(e) => setOwnerPin(e.target.value)}
+            placeholder="Owner PIN (Demo: 1111)"
+            className="w-full rounded-xl border border-white/10 bg-[#0B0B0C] px-4 py-3 text-center font-mono text-lg tracking-widest text-white focus:border-[#FF5A2B] focus:outline-none"
+          />
+          {ownerPinError && <p className="text-xs text-red-400">{ownerPinError}</p>}
+          <button
+            type="submit"
+            className="w-full rounded-xl bg-[#FF5A2B] py-3 text-sm font-semibold text-white transition hover:bg-[#ff6d42]"
+          >
+            Unlock Owner Console
+          </button>
+          <div className="text-center">
+            <Link href="/" className="text-xs text-zinc-400 hover:text-white underline">
+              ← Back to Hearth &amp; Brew
+            </Link>
+          </div>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="dark-radial-glow min-h-screen bg-[#0B0B0C] text-white">

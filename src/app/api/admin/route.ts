@@ -305,6 +305,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, staff: member }, { status: 201 });
     }
 
+    if (action === 'toggle_staff_access') {
+      const member = db.staff.find((s) => s.id === body.staffId && s.restaurant_id === rid);
+      if (!member) return NextResponse.json({ error: 'Staff member not found' }, { status: 404 });
+      if (member.role === 'owner') {
+        return NextResponse.json({ error: 'Owner access cannot be revoked' }, { status: 400 });
+      }
+      member.is_active = Boolean(body.is_active);
+      persistDb(db);
+      return NextResponse.json({ ok: true, staff: member });
+    }
+
     if (action === 'reply_review') {
       const rev = db.reviews.find((r) => r.id === body.reviewId && r.restaurant_id === rid);
       if (!rev) return NextResponse.json({ error: 'Review not found' }, { status: 404 });

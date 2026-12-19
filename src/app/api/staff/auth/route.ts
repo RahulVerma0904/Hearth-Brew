@@ -22,13 +22,19 @@ export async function POST(req: NextRequest) {
     const staffMember = db.staff.find(
       (s) =>
         s.restaurant_id === found.restaurant.id &&
-        s.is_active &&
         ((parsed.data.pin && s.pin === parsed.data.pin) ||
           (parsed.data.email && s.email.toLowerCase() === parsed.data.email.toLowerCase()))
     );
 
     if (!staffMember) {
       return NextResponse.json({ error: 'Invalid PIN or email' }, { status: 401 });
+    }
+
+    if (!staffMember.is_active) {
+      return NextResponse.json(
+        { error: 'Access not allowed. Ask the Owner to enable your account in the Owner Console.' },
+        { status: 403 }
+      );
     }
 
     const res = NextResponse.json({

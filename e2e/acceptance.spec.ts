@@ -21,10 +21,13 @@ test.describe('Hearth & Brew Restaurant Dine-In Acceptance Journeys', () => {
     await expect(kdsPage.getByRole('heading', { name: 'Kitchen' })).toBeVisible();
     await expect(kdsPage.getByRole('heading', { name: 'Espresso & Bar' })).toBeVisible();
 
-    // Guest opens direct / and selects T5
-    await guestPage.goto('/?table=T5');
+    // Guest opens Hearth & Brew homepage (/) and clicks Scan & Order -> /t/T5
+    await guestPage.goto('/');
+    await expect(guestPage.getByText('Wood-fired craft.').first()).toBeVisible();
+    await guestPage.getByRole('link', { name: /Scan & Order/i }).click();
+    await expect(guestPage).toHaveURL(/\/t\/T5/);
     await expect(guestPage.getByText('Hearth & Brew').first()).toBeVisible();
-    await expect(guestPage.getByRole('heading', { name: 'Smoked Burrata Margherita' })).toBeVisible();
+    await expect(guestPage.getByRole('heading', { name: 'Smoked Burrata Margherita' })).toBeVisible({ timeout: 10000 });
 
     // Order Smoked Burrata Margherita
     await guestPage.getByRole('heading', { name: 'Smoked Burrata Margherita' }).click();
@@ -139,12 +142,23 @@ test.describe('Hearth & Brew Restaurant Dine-In Acceptance Journeys', () => {
     await ctxR.close();
   });
 
-  test('4. Admin console loads Hearth & Brew analytics, menu manager, and QR codes', async ({
+  test('4. Owner Console unlocks with PIN 1111, loads analytics, and controls worker access', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto('/admin');
+    await page.getByPlaceholder(/Owner PIN/i).fill('1111');
+    await page.getByRole('button', { name: /Unlock Owner Console/i }).click();
     await expect(page.getByText(/Today's Revenue/i)).toBeVisible({ timeout: 15000 });
     await expect(page.getByText('Hearth & Brew').first()).toBeVisible();
+
+    // Owner can revoke and re-allow worker access
+    await page.getByRole('button', { name: /Staff & Settings/i }).click();
+    const revokeBtn = page.getByRole('button', { name: 'Revoke' }).first();
+    await expect(revokeBtn).toBeVisible();
+    await revokeBtn.click();
+    await expect(page.getByRole('button', { name: 'Allow' }).first()).toBeVisible({ timeout: 5000 });
+    await page.getByRole('button', { name: 'Allow' }).first().click();
+    await expect(page.getByRole('button', { name: 'Revoke' }).first()).toBeVisible({ timeout: 5000 });
   });
 });
