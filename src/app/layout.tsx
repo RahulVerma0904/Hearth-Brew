@@ -3,9 +3,9 @@ import { Providers } from '@/components/providers';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Zaika OS — Multi-Tenant Restaurant Dine-In Platform',
+  title: 'Hearth & Brew — Artisan Wood-Fired Kitchen & Specialty Coffee',
   description:
-    'Your waiters can’t be everywhere. Your software can. QR ordering, live kitchen display, floor management, and pay-at-table.',
+    'Order directly from your table, track live kitchen prep, call a waiter, and pay seamlessly at Hearth & Brew.',
   manifest: '/manifest.webmanifest',
 };
 

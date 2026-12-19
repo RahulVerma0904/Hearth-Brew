@@ -16,8 +16,7 @@ interface TopBarProps {
 }
 
 const RESTAURANT_OPTIONS = [
-  { slug: 'zaika', name: 'Zaika' },
-  { slug: 'brew-and-bun', name: 'Brew & Bun' },
+  { slug: 'hearth-and-brew', name: 'Hearth & Brew' },
 ];
 
 export function TopBar({

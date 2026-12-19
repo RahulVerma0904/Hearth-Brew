@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { findRestaurantBySlug, getDb, getSessionFinancials } from '@/db/store';
 
 export async function GET(req: NextRequest) {
-  const slug = req.nextUrl.searchParams.get('restaurant') || 'zaika';
+  const slug = req.nextUrl.searchParams.get('restaurant') || 'hearth-and-brew';
   const found = findRestaurantBySlug(slug);
   if (!found) return NextResponse.json({ error: 'Restaurant not found' }, { status: 404 });
 

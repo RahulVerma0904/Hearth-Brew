@@ -7,7 +7,7 @@ import { publishRealtimeEvent } from '@/lib/realtime';
 import { env } from '@/lib/env';
 
 export async function GET(req: NextRequest) {
-  const slug = req.nextUrl.searchParams.get('restaurant') || 'zaika';
+  const slug = req.nextUrl.searchParams.get('restaurant') || 'hearth-and-brew';
   const db = getDb();
   const found = findRestaurantBySlug(slug);
   if (!found) {
@@ -194,7 +194,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, restaurant }, { status: 201 });
     }
 
-    const slug = String(body.restaurantSlug || 'zaika');
+    const slug = String(body.restaurantSlug || 'hearth-and-brew');
     const found = findRestaurantBySlug(slug);
     if (!found) return NextResponse.json({ error: 'Restaurant not found' }, { status: 404 });
     const rid = found.restaurant.id;

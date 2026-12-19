@@ -29,8 +29,7 @@ import { computeAllDayCounts } from '@/components/kitchen/utils';
 type ViewMode = 'columns' | 'expo';
 
 const RESTAURANTS = [
-  { slug: 'zaika', label: 'Zaika' },
-  { slug: 'brew-and-bun', label: 'Brew & Bun' },
+  { slug: 'hearth-and-brew', label: 'Hearth & Brew' },
 ] as const;
 
 interface KitchenApiResponse {
@@ -42,7 +41,7 @@ interface KitchenApiResponse {
 }
 
 export default function KitchenDisplayPage() {
-  const [restaurantSlug, setRestaurantSlug] = useState<string>('zaika');
+  const [restaurantSlug, setRestaurantSlug] = useState<string>('hearth-and-brew');
   const [viewMode, setViewMode] = useState<ViewMode>('columns');
   const [stationFilterId, setStationFilterId] = useState<string | 'all'>('all');
   const [soundEnabled, setSoundEnabled] = useState<boolean>(true);

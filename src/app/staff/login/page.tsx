@@ -7,8 +7,7 @@ import { ArrowLeft, Delete, KeyRound, Mail, ShieldCheck, Store } from 'lucide-re
 import { motion } from 'framer-motion';
 
 const RESTAURANTS = [
-  { slug: 'zaika', name: 'Zaika', subtitle: 'Modern Indian Kitchen' },
-  { slug: 'brew-and-bun', name: 'Brew & Bun', subtitle: 'Craft Coffee & Burgers' },
+  { slug: 'hearth-and-brew', name: 'Hearth & Brew', subtitle: 'Wood-Fired Kitchen & Coffee' },
 ] as const;
 
 const DEMO_PIN_HINTS = [
@@ -18,17 +17,16 @@ const DEMO_PIN_HINTS = [
 ];
 
 const DEMO_EMAILS: Record<string, { role: string; email: string }[]> = {
-  zaika: [
-    { role: 'Owner', email: 'aarav@zaika.in' },
-    { role: 'Manager', email: 'priya@zaika.in' },
-    { role: 'Waiter', email: 'vikram@zaika.in' },
+  'hearth-and-brew': [
+    { role: 'Owner', email: 'owner@hearthandbrew.in' },
+    { role: 'Manager', email: 'manager@hearthandbrew.in' },
+    { role: 'Waiter', email: 'waiter@hearthandbrew.in' },
   ],
-  'brew-and-bun': [{ role: 'Owner', email: 'rhea@brewandbun.in' }],
 };
 
 export default function StaffLoginPage() {
   const router = useRouter();
-  const [restaurantSlug, setRestaurantSlug] = useState<string>('zaika');
+  const [restaurantSlug, setRestaurantSlug] = useState<string>('hearth-and-brew');
   const [tab, setTab] = useState<'pin' | 'email'>('pin');
   const [pin, setPin] = useState<string>('');
   const [email, setEmail] = useState<string>('');
@@ -301,7 +299,7 @@ export default function StaffLoginPage() {
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="aarav@zaika.in"
+                  placeholder="owner@hearthandbrew.in"
                   className="w-full h-11 px-3.5 rounded-xl bg-[#0B0B0C] border border-white/[0.09] focus:border-[#FF5A2B] focus:outline-none text-sm text-white placeholder:text-zinc-600"
                 />
               </div>

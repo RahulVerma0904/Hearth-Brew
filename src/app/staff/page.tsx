@@ -35,7 +35,7 @@ function readStaffSession(): StaffSession | null {
           name: parsed.name,
           role: parsed.role,
           restaurant_id: parsed.restaurant_id ?? '',
-          restaurantSlug: parsed.restaurantSlug ?? 'zaika',
+          restaurantSlug: parsed.restaurantSlug ?? 'hearth-and-brew',
         };
       }
     }
@@ -51,7 +51,7 @@ function StaffDashboardContent() {
 
   const [staff, setStaff] = useState<StaffSession | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [restaurantSlug, setRestaurantSlug] = useState<string>('zaika');
+  const [restaurantSlug, setRestaurantSlug] = useState<string>('hearth-and-brew');
   const [state, setState] = useState<StaffStateResponse | null>(null);
   const [loading, setLoading] = useState<boolean>(true);
   const [selectedTableId, setSelectedTableId] = useState<string | null>(null);
@@ -88,7 +88,7 @@ function StaffDashboardContent() {
     }
     setStaff(session);
     const paramRest = searchParams.get('restaurant');
-    setRestaurantSlug(paramRest || session.restaurantSlug || 'zaika');
+    setRestaurantSlug(paramRest || session.restaurantSlug || 'hearth-and-brew');
     setAuthChecked(true);
   }, [router, searchParams]);
 

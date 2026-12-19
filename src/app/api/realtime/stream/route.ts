@@ -4,7 +4,7 @@ import { subscribeRestaurantEvents } from '@/lib/realtime';
 export const dynamic = 'force-dynamic';
 
 export async function GET(req: NextRequest) {
-  const restaurantSlug = req.nextUrl.searchParams.get('restaurant') || 'zaika';
+  const restaurantSlug = req.nextUrl.searchParams.get('restaurant') || 'hearth-and-brew';
   const encoder = new TextEncoder();
 
   let unsubscribe: (() => void) | null = null;

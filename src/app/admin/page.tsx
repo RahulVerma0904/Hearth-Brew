@@ -37,7 +37,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
 ];
 
 export default function AdminDashboardPage() {
-  const [slug, setSlug] = useState('zaika');
+  const [slug, setSlug] = useState('hearth-and-brew');
   const [activeTab, setActiveTab] = useState<AdminTab>('analytics');
   const [data, setData] = useState<AdminDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -126,7 +126,7 @@ export default function AdminDashboardPage() {
                 onChange={(e) => setSlug(e.target.value)}
                 className="bg-transparent text-sm font-medium text-white focus:outline-none"
               >
-                {(data?.restaurants ?? [{ slug: 'zaika', name: 'Zaika' }]).map((r) => (
+                {(data?.restaurants ?? [{ slug: 'hearth-and-brew', name: 'Hearth & Brew' }]).map((r) => (
                   <option key={r.slug} value={r.slug} className="bg-[#131316] text-white">
                     {r.name}
                   </option>

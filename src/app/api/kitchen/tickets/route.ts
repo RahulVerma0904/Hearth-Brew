@@ -4,7 +4,7 @@ import { findRestaurantBySlug, getDb, persistDb, recomputeTableState } from '@/d
 import { publishRealtimeEvent } from '@/lib/realtime';
 
 export async function GET(req: NextRequest) {
-  const slug = req.nextUrl.searchParams.get('restaurant') || 'zaika';
+  const slug = req.nextUrl.searchParams.get('restaurant') || 'hearth-and-brew';
   const found = findRestaurantBySlug(slug);
   if (!found) return NextResponse.json({ error: 'Restaurant not found' }, { status: 404 });
 

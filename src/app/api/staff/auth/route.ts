@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { findRestaurantBySlug, getDb } from '@/db/store';
 
 const authSchema = z.object({
-  restaurantSlug: z.string().default('zaika'),
+  restaurantSlug: z.string().default('hearth-and-brew'),
   pin: z.string().length(4).optional(),
   email: z.string().email().optional(),
 });
