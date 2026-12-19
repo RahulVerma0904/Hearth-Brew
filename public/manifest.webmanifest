@@ -1,0 +1,16 @@
+{
+  "name": "Zaika Dine-In OS",
+  "short_name": "Zaika OS",
+  "description": "Multi-tenant QR ordering, Staff POS, and Kitchen Display System",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0B0C",
+  "theme_color": "#FF5A2B",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
