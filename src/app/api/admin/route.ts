@@ -66,7 +66,7 @@ export async function GET(req: NextRequest) {
             0
           ) / resolvedCalls.length
         )
-      : 42;
+      : 30;
 
   const readyTickets = tickets.filter((t) => t.ready_at && t.started_at);
   const avgPrepMinutes =
@@ -77,7 +77,7 @@ export async function GET(req: NextRequest) {
             0
           ) / readyTickets.length
         )
-      : 11;
+      : 10;
 
   return NextResponse.json({
     restaurants: db.restaurants,
