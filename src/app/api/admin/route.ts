@@ -242,6 +242,36 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, item }, { status: 201 });
     }
 
+    if (action === 'edit_menu_item') {
+      const item = db.menuItems.find((m) => m.id === body.itemId && m.restaurant_id === rid);
+      if (!item) return NextResponse.json({ error: 'Item not found' }, { status: 404 });
+      if (body.name !== undefined) item.name = String(body.name).trim() || item.name;
+      if (body.name_hi !== undefined) item.name_hi = String(body.name_hi).trim();
+      if (body.price_rupees !== undefined) {
+        item.price_paise = Math.round(Number(body.price_rupees) * 100);
+      }
+      if (body.category_id !== undefined) item.category_id = String(body.category_id);
+      if (body.station_id !== undefined) item.station_id = String(body.station_id);
+      if (body.dietary_type !== undefined) {
+        item.dietary_type = body.dietary_type as 'veg' | 'non_veg' | 'jain';
+      }
+      if (Array.isArray(body.allergens)) {
+        item.allergens = body.allergens as string[];
+      }
+      if (body.stock_count !== undefined) {
+        item.stock_count = body.stock_count === null || body.stock_count === '' ? null : Number(body.stock_count);
+      }
+      if (body.description !== undefined) item.description = String(body.description);
+      persistDb(db);
+      publishRealtimeEvent({
+        type: 'menu.availability_changed',
+        restaurant_slug: found.restaurant.slug,
+        payload: { menu_item_id: item.id, updated: true },
+        timestamp: new Date().toISOString(),
+      });
+      return NextResponse.json({ ok: true, item });
+    }
+
     if (action === 'delete_menu_item') {
       const idx = db.menuItems.findIndex((m) => m.id === body.itemId && m.restaurant_id === rid);
       if (idx === -1) return NextResponse.json({ error: 'Item not found' }, { status: 404 });

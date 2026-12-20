@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus, Download, Loader2, CheckCircle2, XCircle, Trash2, FolderPlus } from 'lucide-react';
+import { Plus, Download, Loader2, Trash2, FolderPlus, Pencil } from 'lucide-react';
 import { formatCurrency } from '@/lib/pricing';
-import type { DietaryType } from '@/types/domain';
+import type { DietaryType, MenuItem } from '@/types/domain';
 import { AdminDashboardData, downloadCsv } from './types';
 
 interface MenuManagerTabProps {
@@ -17,8 +17,8 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
   const sym = restaurant.currency_symbol || '₹';
 
   const [showAddForm, setShowAddForm] = useState(false);
+  const [editingItemId, setEditingItemId] = useState<string | null>(null);
   const [showCatForm, setShowCatForm] = useState(false);
-  const [togglingId, setTogglingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [catName, setCatName] = useState('');
@@ -38,27 +38,32 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
   const stationMap = new Map(stations.map((s) => [s.id, s.name]));
   const categoryMap = new Map(categories.map((c) => [c.id, c.name]));
 
-  const handleToggle = async (itemId: string, nextAvailable: boolean) => {
-    setTogglingId(itemId);
-    try {
-      const res = await fetch('/api/admin', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          action: 'toggle_availability',
-          restaurantSlug: restaurant.slug,
-          itemId,
-          is_available: nextAvailable,
-        }),
-      });
-      if (!res.ok) throw new Error('Failed to toggle availability');
-      await onRefresh();
-      onToast(nextAvailable ? 'Dish marked Available' : 'Dish marked Sold Out');
-    } catch {
-      onToast('Could not update availability');
-    } finally {
-      setTogglingId(null);
-    }
+  const resetDishForm = () => {
+    setEditingItemId(null);
+    setName('');
+    setNameHi('');
+    setPriceRupees('299');
+    setCategoryId(categories[0]?.id || '');
+    setStationId(stations[0]?.id || '');
+    setDietaryType('veg');
+    setAllergensText('');
+    setStockCount('');
+    setDescription('');
+  };
+
+  const startEditDish = (item: MenuItem) => {
+    setEditingItemId(item.id);
+    setName(item.name);
+    setNameHi(item.name_hi || '');
+    setPriceRupees(String(Math.round(item.price_paise / 100)));
+    setCategoryId(item.category_id);
+    setStationId(item.station_id);
+    setDietaryType(item.dietary_type);
+    setAllergensText(item.allergens.join(', '));
+    setStockCount(item.stock_count === null ? '' : String(item.stock_count));
+    setDescription(item.description || '');
+    setShowAddForm(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleAddDish = async (e: React.FormEvent) => {
@@ -70,11 +75,13 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
         .split(',')
         .map((a) => a.trim())
         .filter(Boolean);
+      const isEdit = Boolean(editingItemId);
       const res = await fetch('/api/admin', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          action: 'add_menu_item',
+          action: isEdit ? 'edit_menu_item' : 'add_menu_item',
+          itemId: editingItemId ?? undefined,
           restaurantSlug: restaurant.slug,
           name: name.trim(),
           name_hi: nameHi.trim() || name.trim(),
@@ -87,18 +94,13 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
           description: description.trim() || 'Chef special preparation.',
         }),
       });
-      if (!res.ok) throw new Error('Failed to add dish');
-      setName('');
-      setNameHi('');
-      setPriceRupees('299');
-      setAllergensText('');
-      setStockCount('');
-      setDescription('');
+      if (!res.ok) throw new Error(isEdit ? 'Failed to update dish' : 'Failed to add dish');
+      resetDishForm();
       setShowAddForm(false);
       await onRefresh();
-      onToast('New dish added to live menu');
+      onToast(isEdit ? 'Dish updated on live menu' : 'New dish added to live menu');
     } catch {
-      onToast('Failed to add dish');
+      onToast(editingItemId ? 'Failed to update dish' : 'Failed to add dish');
     } finally {
       setSubmitting(false);
     }
@@ -234,7 +236,15 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
           </button>
           <button
             type="button"
-            onClick={() => setShowAddForm((v) => !v)}
+            onClick={() => {
+              if (showAddForm) {
+                resetDishForm();
+                setShowAddForm(false);
+              } else {
+                resetDishForm();
+                setShowAddForm(true);
+              }
+            }}
             className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A2B] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#ff6d42]"
           >
             <Plus className="h-4 w-4" />
@@ -298,7 +308,9 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
           onSubmit={handleAddDish}
           className="rounded-2xl border border-[#FF5A2B]/30 bg-[#131316] p-6 space-y-4"
         >
-          <h3 className="text-base font-semibold text-white">Add New Dish</h3>
+          <h3 className="text-base font-semibold text-white">
+            {editingItemId ? 'Edit Dish' : 'Add New Dish'}
+          </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <label className="font-mono-label mb-1.5 block text-[11px] text-zinc-400">
@@ -521,22 +533,12 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
                       <div className="flex items-center gap-2">
                         <button
                           type="button"
-                          disabled={togglingId === item.id}
-                          onClick={() => handleToggle(item.id, !item.is_available)}
-                          className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition ${
-                            item.is_available
-                              ? 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
-                              : 'border-red-500/30 bg-red-500/15 text-red-300 hover:bg-red-500/25'
-                          }`}
+                          onClick={() => startEditDish(item)}
+                          title="Edit dish"
+                          className="inline-flex items-center gap-1 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
                         >
-                          {togglingId === item.id ? (
-                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                          ) : item.is_available ? (
-                            <CheckCircle2 className="h-3.5 w-3.5" />
-                          ) : (
-                            <XCircle className="h-3.5 w-3.5" />
-                          )}
-                          {item.is_available ? 'Available' : 'Sold Out'}
+                          <Pencil className="h-3.5 w-3.5" />
+                          Edit
                         </button>
                         <button
                           type="button"
