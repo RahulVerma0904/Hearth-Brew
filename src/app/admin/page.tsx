@@ -32,7 +32,7 @@ const TABS: { id: AdminTab; label: string; icon: React.ComponentType<{ className
   { id: 'menu', label: 'Menu Manager', icon: UtensilsCrossed },
   { id: 'tables', label: 'Tables & QR', icon: QrCode },
   { id: 'deals', label: 'Deals & Coupons', icon: Tag },
-  { id: 'staff', label: 'Staff & Settings', icon: Users },
+  { id: 'staff', label: 'Settings', icon: Users },
   { id: 'reviews', label: 'Reviews & Customers', icon: MessageSquareHeart },
 ];
 

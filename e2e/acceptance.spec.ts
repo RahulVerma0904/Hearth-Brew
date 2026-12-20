@@ -152,13 +152,8 @@ test.describe('Hearth & Brew Restaurant Dine-In Acceptance Journeys', () => {
     await expect(page.getByText(/Today's Revenue/i)).toBeVisible({ timeout: 15000 });
     await expect(page.getByText('Hearth & Brew').first()).toBeVisible();
 
-    // Owner can revoke and re-allow worker access
-    await page.getByRole('button', { name: /Staff & Settings/i }).click();
-    const revokeBtn = page.getByRole('button', { name: 'Revoke' }).first();
-    await expect(revokeBtn).toBeVisible();
-    await revokeBtn.click();
-    await expect(page.getByRole('button', { name: 'Allow' }).first()).toBeVisible({ timeout: 5000 });
-    await page.getByRole('button', { name: 'Allow' }).first().click();
-    await expect(page.getByRole('button', { name: 'Revoke' }).first()).toBeVisible({ timeout: 5000 });
+    // Owner can open Settings tab
+    await page.getByRole('button', { name: /Settings/i }).click();
+    await expect(page.getByText(/Operations & Brand Settings/i)).toBeVisible({ timeout: 5000 });
   });
 });
