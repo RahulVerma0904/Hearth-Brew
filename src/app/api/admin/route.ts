@@ -242,6 +242,48 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true, item }, { status: 201 });
     }
 
+    if (action === 'delete_menu_item') {
+      const idx = db.menuItems.findIndex((m) => m.id === body.itemId && m.restaurant_id === rid);
+      if (idx === -1) return NextResponse.json({ error: 'Item not found' }, { status: 404 });
+      const [removed] = db.menuItems.splice(idx, 1);
+      persistDb(db);
+      publishRealtimeEvent({
+        type: 'menu.availability_changed',
+        restaurant_slug: found.restaurant.slug,
+        payload: { menu_item_id: removed.id, deleted: true },
+        timestamp: new Date().toISOString(),
+      });
+      return NextResponse.json({ ok: true, deletedId: removed.id });
+    }
+
+    if (action === 'add_category') {
+      const catName = String(body.name || '').trim();
+      if (!catName) return NextResponse.json({ error: 'Category name required' }, { status: 400 });
+      const cat = {
+        id: `cat_${crypto.randomBytes(4).toString('hex')}`,
+        restaurant_id: rid,
+        name: catName,
+        name_hi: String(body.name_hi || catName),
+        sort_order: db.categories.filter((c) => c.restaurant_id === rid).length + 1,
+        sla_minutes: Number(body.sla_minutes ?? 12),
+        is_available: true,
+      };
+      db.categories.push(cat);
+      persistDb(db);
+      return NextResponse.json({ ok: true, category: cat }, { status: 201 });
+    }
+
+    if (action === 'delete_category') {
+      const catIdx = db.categories.findIndex((c) => c.id === body.categoryId && c.restaurant_id === rid);
+      if (catIdx === -1) return NextResponse.json({ error: 'Category not found' }, { status: 404 });
+      const [removedCat] = db.categories.splice(catIdx, 1);
+      db.menuItems = db.menuItems.filter(
+        (m) => !(m.restaurant_id === rid && m.category_id === removedCat.id)
+      );
+      persistDb(db);
+      return NextResponse.json({ ok: true, deletedCategoryId: removedCat.id });
+    }
+
     if (action === 'toggle_availability') {
       const item = db.menuItems.find((m) => m.id === body.itemId && m.restaurant_id === rid);
       if (!item) return NextResponse.json({ error: 'Item not found' }, { status: 404 });
