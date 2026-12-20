@@ -28,7 +28,50 @@ describe('QR Signing & Verification', () => {
 describe('Pricing, Deals, Coupons & Splits', () => {
   const seed = createInitialSeedData();
   const settings = seed.settings[0];
-  const menu = seed.menuItems;
+  const menu: import('@/types/domain').MenuItem[] = [
+    {
+      id: 'item_hb_woodfired_pizza',
+      restaurant_id: 'rest_hearth_and_brew',
+      category_id: 'cat_hb_mains',
+      station_id: 'st_hb_oven',
+      name: 'Smoked Burrata Margherita',
+      name_hi: '',
+      description: 'Wood-fired pizza',
+      description_hi: '',
+      price_paise: 48000,
+      image_url: '',
+      dietary_type: 'veg',
+      tags: [],
+      allergens: ['Dairy'],
+      spice_levels: ['Mild', 'Medium', 'Hot'],
+      variants: [],
+      modifiers: [],
+      stock_count: null,
+      is_available: true,
+      sort_order: 1,
+    },
+    {
+      id: 'item_hb_flat_white',
+      restaurant_id: 'rest_hearth_and_brew',
+      category_id: 'cat_hb_drinks',
+      station_id: 'st_hb_bar',
+      name: 'Single-Origin Flat White',
+      name_hi: '',
+      description: 'Espresso',
+      description_hi: '',
+      price_paise: 21000,
+      image_url: '',
+      dietary_type: 'veg',
+      tags: [],
+      allergens: ['Dairy'],
+      spice_levels: ['Mild'],
+      variants: [],
+      modifiers: [],
+      stock_count: null,
+      is_available: true,
+      sort_order: 2,
+    },
+  ];
   const deals = seed.deals;
   const coupon = seed.coupons[0];
 
@@ -75,7 +118,8 @@ describe('Pricing, Deals, Coupons & Splits', () => {
     // 15% off Flat White (21000 * 0.15 = 3150)
     expect(res.deal_discount_paise).toBe(3150);
     expect(res.applied_deals).toContain('Coffee Hour · 15% Off Drinks');
-    expect(res.tax_paise).toBe(Math.round((69000 - 3150) * 0.05));
+    expect(res.tax_paise).toBe(0);
+    expect(res.service_charge_paise).toBe(Math.round((69000 - 3150) * 0.03));
     expect(res.total_paise).toBe(69000 - 3150 + res.tax_paise + res.service_charge_paise);
   });
 
@@ -111,7 +155,51 @@ describe('Pricing, Deals, Coupons & Splits', () => {
 
 describe('Order Idempotency, Multi-Guest Split & Table Reset', () => {
   beforeEach(() => {
-    resetDb();
+    const db = resetDb();
+    db.menuItems.push(
+      {
+        id: 'item_hb_woodfired_pizza',
+        restaurant_id: 'rest_hearth_and_brew',
+        category_id: 'cat_hb_mains',
+        station_id: 'st_hb_oven',
+        name: 'Smoked Burrata Margherita',
+        name_hi: '',
+        description: 'Wood-fired pizza',
+        description_hi: '',
+        price_paise: 48000,
+        image_url: '',
+        dietary_type: 'veg',
+        tags: [],
+        allergens: ['Dairy'],
+        spice_levels: ['Mild', 'Medium', 'Hot'],
+        variants: [],
+        modifiers: [],
+        stock_count: null,
+        is_available: true,
+        sort_order: 1,
+      },
+      {
+        id: 'item_hb_flat_white',
+        restaurant_id: 'rest_hearth_and_brew',
+        category_id: 'cat_hb_drinks',
+        station_id: 'st_hb_bar',
+        name: 'Single-Origin Flat White',
+        name_hi: '',
+        description: 'Espresso',
+        description_hi: '',
+        price_paise: 21000,
+        image_url: '',
+        dietary_type: 'veg',
+        tags: [],
+        allergens: ['Dairy'],
+        spice_levels: ['Mild'],
+        variants: [],
+        modifiers: [],
+        stock_count: null,
+        is_available: true,
+        sort_order: 2,
+      }
+    );
   });
 
   it('prevents duplicate orders with the same idempotencyKey and resets table after full split payment', () => {
