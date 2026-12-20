@@ -36,7 +36,7 @@ export function HearthLandingPreviews() {
               <p className="text-sm font-bold">Group Session (A, R)</p>
             </div>
             <span className="rounded-full bg-[#FF5A2B] px-2.5 py-1 text-[10px] font-bold text-white">
-              EN / हि
+              LIVE MENU
             </span>
           </div>
 

@@ -97,16 +97,6 @@ export function GuestHeader({
             />
             {table.label.toUpperCase()}
           </div>
-
-          {/* EN / HI toggle */}
-          <button
-            type="button"
-            onClick={() => onToggleLocale(locale === 'en' ? 'hi' : 'en')}
-            className="min-h-[44px] min-w-[44px] px-3 rounded-xl bg-white border border-[#181615]/12 text-xs font-bold text-[#181615] hover:border-[#181615]/30 active:scale-95 transition"
-            aria-label="Toggle language"
-          >
-            {locale === 'en' ? 'हिं' : 'EN'}
-          </button>
         </div>
       </div>
 

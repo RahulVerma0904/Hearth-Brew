@@ -75,7 +75,7 @@ export function createInitialSeedData(): SandboxDatabase {
       service_charge_pct: 5,
       wifi_ssid: 'HearthAndBrew_5G',
       wifi_password: 'freshlybrewed',
-      languages: ['en', 'hi'],
+      languages: ['en'],
       auto_accept_orders: true,
       sound_enabled: true,
       google_review_url: 'https://g.page/r/hearth-and-brew/review',
@@ -108,10 +108,10 @@ export function createInitialSeedData(): SandboxDatabase {
   ];
 
   const categories: MenuCategory[] = [
-    { id: 'cat_hb_starters', restaurant_id: hearthId, name: 'Small Plates', name_hi: 'स्मॉल प्लेट्स', sort_order: 1, sla_minutes: 12, is_available: true },
-    { id: 'cat_hb_mains', restaurant_id: hearthId, name: 'Wood-Fired & Mains', name_hi: 'मुख्य व्यंजन', sort_order: 2, sla_minutes: 15, is_available: true },
-    { id: 'cat_hb_buns', restaurant_id: hearthId, name: 'Buns & Sourdough', name_hi: 'बन्स और ब्रेड', sort_order: 3, sla_minutes: 10, is_available: true },
-    { id: 'cat_hb_drinks', restaurant_id: hearthId, name: 'Coffee & Drinks', name_hi: 'कॉफ़ी और पेय', sort_order: 4, sla_minutes: 6, is_available: true },
+    { id: 'cat_hb_starters', restaurant_id: hearthId, name: 'Snacks', name_hi: '', sort_order: 1, sla_minutes: 12, is_available: true },
+    { id: 'cat_hb_mains', restaurant_id: hearthId, name: 'Main Course', name_hi: '', sort_order: 2, sla_minutes: 15, is_available: true },
+    { id: 'cat_hb_buns', restaurant_id: hearthId, name: 'Desserts', name_hi: '', sort_order: 3, sla_minutes: 10, is_available: true },
+    { id: 'cat_hb_drinks', restaurant_id: hearthId, name: 'Coffee & Drinks', name_hi: '', sort_order: 4, sla_minutes: 6, is_available: true },
   ];
 
   const menuItems: MenuItem[] = [];

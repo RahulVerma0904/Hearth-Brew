@@ -259,20 +259,13 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
           className="rounded-2xl border border-white/15 bg-[#131316] p-5 space-y-4"
         >
           <h3 className="text-base font-semibold text-white">Add Menu Category</h3>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2">
             <input
               type="text"
               required
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category Name (e.g. Desserts)"
-              className="rounded-xl border border-white/10 bg-[#0B0B0C] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-[#FF5A2B] focus:outline-none"
-            />
-            <input
-              type="text"
-              value={catNameHi}
-              onChange={(e) => setCatNameHi(e.target.value)}
-              placeholder="Hindi Name (optional)"
               className="rounded-xl border border-white/10 bg-[#0B0B0C] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-[#FF5A2B] focus:outline-none"
             />
             <input
@@ -322,18 +315,6 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Paneer Tikka Masala"
-                className="w-full rounded-xl border border-white/10 bg-[#0B0B0C] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-[#FF5A2B] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label className="font-mono-label mb-1.5 block text-[11px] text-zinc-400">
-                Hindi Name
-              </label>
-              <input
-                type="text"
-                value={nameHi}
-                onChange={(e) => setNameHi(e.target.value)}
-                placeholder="पनीर टिक्का मसाला"
                 className="w-full rounded-xl border border-white/10 bg-[#0B0B0C] px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:border-[#FF5A2B] focus:outline-none"
               />
             </div>
@@ -465,10 +446,7 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
             >
               <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.02] px-5 py-3.5">
                 <div>
-                  <h3 className="text-base font-semibold text-white">
-                    {cat.name}{' '}
-                    <span className="ml-2 text-xs font-normal text-zinc-500">{cat.name_hi}</span>
-                  </h3>
+                  <h3 className="text-base font-semibold text-white">{cat.name}</h3>
                 </div>
                 <div className="flex items-center gap-3">
                   <span className="font-mono-label text-[11px] text-zinc-400">
@@ -510,7 +488,6 @@ export function MenuManagerTab({ data, onRefresh, onToast }: MenuManagerTabProps
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-medium text-white">{item.name}</span>
-                            <span className="text-xs text-zinc-500">{item.name_hi}</span>
                             <span className="rounded-md border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-zinc-300">
                               {stationMap.get(item.station_id) || 'Kitchen'}
                             </span>
